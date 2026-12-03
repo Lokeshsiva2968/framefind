@@ -7,7 +7,7 @@
   <meta name="description" content="FrameFind — discover visual inspiration for every idea.">
   <title>FrameFind | Discover Visual Inspiration</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script src="scripts.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -62,7 +62,12 @@
           <p class="section-label">THE GALLERY</p>
           <h2 id="gallery-title">Room for inspiration.</h2>
         </div>
-        <span id="result-count">Your collection awaits</span>
+        <span id="result-count" aria-live="polite" aria-atomic="true">Your collection awaits</span>
+      </div>
+
+      <div id="loading-state" class="loading-state" role="status" hidden>
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <span>Searching for images...</span>
       </div>
 
       <div id="results" class="results-grid"></div>
@@ -79,7 +84,7 @@
   <footer class="site-footer">
     <a class="footer-brand" href="#">framefind<span>.</span></a>
     <p>Made for curious minds and visual thinkers.</p>
-    <span>PART 01 / THE BEGINNING</span>
+    <span>PART 03 / READY TO EXPLORE</span>
   </footer>
 
 </body>
