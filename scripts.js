@@ -4,6 +4,7 @@ const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 const results = document.getElementById("results");
 const resultCount = document.getElementById("result-count");
+const loadingState = document.getElementById("loading-state");
 const emptyState = document.getElementById("empty-state");
 
 const emptyTitle = emptyState.querySelector("h3");
@@ -23,6 +24,8 @@ searchForm.addEventListener("submit", async function (event) {
 
   results.innerHTML = "";
   emptyState.classList.add("hidden");
+  loadingState.hidden = false;
+  results.setAttribute("aria-busy", "true");
   resultCount.textContent = `Searching for "${query}"...`;
 
   emptyTitle.textContent = originalEmptyTitle;
@@ -106,6 +109,9 @@ searchForm.addEventListener("submit", async function (event) {
     emptyDescription.textContent =
       "Check your internet connection and try another search.";
     emptyState.classList.remove("hidden");
+  } finally {
+    loadingState.hidden = true;
+    results.setAttribute("aria-busy", "false");
   }
 });
 
